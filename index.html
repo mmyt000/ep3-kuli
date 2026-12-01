@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>重生系統：義縱篇</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+/* Layout: one phone-width column, one screen at a time, like a palace-drama game's dialogue card */
+:root{
+  --paper:#ffffff; --ink:#1f1f1f; --soft:#6f6a66; --line:#ebe7e3;
+  --brick:#b5472f; --brick-bg:#f8ece8; --jade:#3f7a68; --jade-bg:#e8f2ee; --amber:#9a6b12; --amber-bg:#fbf1dc;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --serif:"Noto Serif TC","PMingLiU","Songti TC",serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:460px;margin:0 auto;padding-block:20px 40px;min-height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--soft);letter-spacing:.08em;margin-bottom:18px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--brick)}
+h1{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.2;margin:8px 0 10px;text-wrap:balance}
+h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.3;margin:4px 0 12px;text-wrap:balance}
+.eyebrow{font-size:12px;font-weight:700;color:var(--brick);letter-spacing:.15em}
+p{margin:0 0 12px}
+.muted{color:var(--soft);font-size:14px}
+.sys{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:0 8px 24px rgba(31,31,31,.06)}
+.sys b{color:var(--brick)}
+.sys ul{margin:6px 0 0;padding-left:1.1em}.sys li{margin-bottom:6px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;background:var(--paper);
+  border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.opt .k{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--brick);line-height:1.2;flex:none;width:20px}
+.opt .t{font-weight:700}.opt .d{font-size:14px;color:var(--soft);display:block;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--brick);background:var(--brick-bg)}
+.opt:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:14px;
+  background:var(--ink);color:var(--paper);cursor:pointer;margin-top:8px}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.verdict{border-radius:16px;padding:18px 18px 14px;margin:6px 0 14px}
+.verdict.up{background:var(--jade-bg)}.verdict.out{background:var(--brick-bg)}.verdict.hold{background:var(--amber-bg)}
+.verdict .big{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.1}
+.verdict.up .big{color:var(--jade)}.verdict.out .big{color:var(--brick)}.verdict.hold .big{color:var(--amber)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin:10px 0 8px}
+.b-fact{background:var(--jade);color:#fff}.b-guess{background:var(--amber);color:#fff}
+.chain{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:14px}
+.chain li{display:flex;gap:8px}.chain li span{flex:none;font-weight:700;width:3em;color:var(--soft)}
+.chain li.g span{color:var(--amber)}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--brick)}
+.src{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.8;margin:10px 0 4px}
+.page{font-size:12px;color:var(--soft)}
+.wait{text-align:center;padding-top:40px}
+.wait .icon{font-family:var(--serif);font-size:56px;font-weight:900;color:var(--brick);line-height:1}
+.note{font-size:12px;color:var(--soft);margin-top:18px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
+.row b{flex:none}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style></head><body>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const DATA={
+  c1:{
+    tag:"抉擇一",
+    who:"你是義縱，剛升任河內都尉。",
+    sit:["當地豪強穰氏一族，勢力龐大。","留活口，將來可能被報復；動作慢，他們可能去京城找靠山。"],
+    sitNote:"處境為劇情包裝；史書只寫「其豪穰氏之屬」。",
+    opts:[
+      {k:"A",t:"斬草除根",d:"辦帶頭的穰氏，整個家族一起滅，不留後人報仇。",
+       v:"up",big:"晉級",line:"河內道不拾遺，武帝看中了你。",kind:"fact",who:"你和義縱選了同一條路。",
+       src:"至則族滅其豪穰氏之屬，河內道不拾遺。",page:"《史記・酷吏列傳》頁3145"},
+      {k:"B",t:"一網打盡",d:"先摸清豪強名單，用連坐一次全抓，再設驛馬直通長安，讓判決兩三天就批下來。",
+       v:"up",big:"晉級",line:"血流十餘里，皇帝說你「能」，升你當中尉。",kind:"fact",who:"這是另一位酷吏的做法。他是誰？等一下台上揭曉。",
+       src:"令郡具私馬五十匹，為驛自河內至長安……郡中豪猾相連坐千餘家。……奏行不過二三日……論報，至流血十餘里。……天子聞之，以為能，遷為中尉。",page:"《史記・酷吏列傳》頁3148"},
+      {k:"C",t:"以毒攻毒",d:"握住一群有罪手下的把柄，讓他們替你抓人；他們犯的罪，你睜一隻眼閉一隻眼。",
+       v:"up",big:"晉級",line:"盜賊不敢靠近，你換到「道不拾遺」的名聲。",kind:"fact",who:"這是另一位酷吏的做法。他是誰？等一下台上揭曉。",
+       src:"擇郡中豪敢任吏十餘人，以為爪牙，皆把其陰重罪……此人雖有百罪，弗法……廣平聲為道不拾遺。",page:"《史記・酷吏列傳》頁3147"},
+      {k:"D",t:"依法辦事",d:"慢慢查證，不濫殺。",
+       v:"out",big:"出局",line:"被嫌辦事不力，免官。",kind:"guess",who:"史書裡沒有人在這個處境這樣選。",
+       chain:[["已知","酷吏列傳中，尹齊任中尉時「政事多廢」被免官（原文待核）。"],["推演","在武帝朝，不夠狠的官很難留下。"],["注意","尹齊被免的原因和「不濫殺」不完全相同，只作對照。"]]}
+    ]
+  },
+  c2:{
+    tag:"抉擇二",
+    who:"你是右內史義縱。",
+    sit:["皇帝已經記恨你：他要去甘泉宮，路很多沒修好。","楊可正在主辦告緡，他的人在你的轄區辦事。你認為這是擾民。"],
+    sitNote:"「道多不治……嗛之」「縱以為此亂民」見《史記・酷吏列傳》頁3146–3147。",
+    opts:[
+      {k:"A",t:"配合朝廷",d:"皇帝要的，照辦。",
+       v:"hold",big:"暫時存活",line:"你也許保住了官位，但皇帝的記恨還在。",kind:"guess",who:"史書沒有這條路。",
+       chain:[["已知","武帝已經「嗛之」，記恨義縱（頁3146）。"],["已知","同時期的王溫舒討好上位，最後仍然五族（頁3149–3151）。"],["推演","配合也許能保住官位，但皇帝的記恨不會消失。兩人並無因果，只作對照。"]]},
+      {k:"B",t:"這是擾民",d:"把楊可的人抓起來。",
+       v:"out",big:"出局・棄市",line:"皇帝判你阻撓詔令，斬首示眾。",kind:"fact",who:"你和義縱選了同一條路。",
+       src:"至冬，楊可方受告緡，縱以為此亂民，部吏捕其為可使者。天子聞，使杜式治，以為廢格沮事，弃縱市。",page:"《史記・酷吏列傳》頁3147"}
+    ]
+  }
+};
+const S={step:"start",c1:null,c2:null,pick:null};
+try{const s=JSON.parse(sessionStorage.getItem("ep3")||"null");if(s)Object.assign(S,s)}catch(e){}
+const save=()=>{try{sessionStorage.setItem("ep3",JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const STEPS=["start","c1","r1","w2","c2","r2","end"];
+function topBar(){const t=el("div","top");t.append(el("span",null,"EP.03　以惡治惡"));const d=el("div","dots");
+  ["c1","c2","end"].forEach((k,i)=>{const on=STEPS.indexOf(S.step)>=STEPS.indexOf(["c1","c2","end"][i]);d.append(el("i",on?"on":""))});t.append(d);return t}
+function go(step){S.step=step;S.pick=null;save();render();window.scrollTo(0,0)}
+
+function render(){
+  app.replaceChildren();const sc=el("div","screen");app.append(topBar(),sc);
+  if(S.step==="start"){
+    sc.append(el("div","eyebrow","叮！重生系統已啟動"),el("h1",null,"這一世，你是酷吏義縱"));
+    sc.append(el("p",null,"等一下台上會給你兩次抉擇。選對了晉級，選錯了，這一世就到此為止。"));
+    const s=el("div","sys");s.append(el("p",null,"本劇規則"));const ul=el("ul");
+    ["每個結局都會標明來源：","「史書明載」＝《史記》原文寫的","「依史推演」＝史書沒寫這條路，依史料推論，會列出推理過程"].forEach(x=>ul.append(el("li",null,x)));s.append(ul);sc.append(s);
+    const b=el("button","btn","等台上開題，再按這裡");b.onclick=()=>go("c1");sc.append(b);
+  }
+  if(S.step==="c1"||S.step==="c2"){
+    const c=DATA[S.step];sc.append(el("div","eyebrow",c.tag),el("h2",null,c.who));
+    const s=el("div","sys");c.sit.forEach(x=>s.append(el("p",null,x)));s.append(el("p","muted",c.sitNote));sc.append(s);
+    sc.append(el("p",null,"你會怎麼做？"));
+    const box=el("div","opts");
+    c.opts.forEach((o,i)=>{const b=el("button","opt");b.setAttribute("aria-pressed",S.pick===i?"true":"false");
+      b.append(el("span","k",o.k));const w=el("span");w.append(el("span","t",o.t),el("span","d",o.d));b.append(w);
+      b.onclick=()=>{S.pick=i;save();render()};box.append(b)});
+    sc.append(box);
+    const ok=el("button","btn","確定，就這麼做");ok.disabled=S.pick===null;
+    ok.onclick=()=>{S[S.step]=S.pick;go(S.step==="c1"?"r1":"r2")};sc.append(ok);
+  }
+  if(S.step==="r1"||S.step==="r2"){
+    const key=S.step==="r1"?"c1":"c2";const o=DATA[key].opts[S[key]];
+    sc.append(el("div","eyebrow",DATA[key].tag+"　你選了 "+o.k+"・"+o.t));
+    const v=el("div","verdict "+o.v);v.append(el("div","big",o.big),el("p",null,o.line));
+    v.append(el("span","badge "+(o.kind==="fact"?"b-fact":"b-guess"),o.kind==="fact"?"史書明載":"依史推演"));
+    if(o.chain){const ul=el("ul","chain");o.chain.forEach(([a,b])=>{const li=el("li",a==="推演"?"g":"");li.append(el("span",null,a),el("div",null,b));ul.append(li)});v.append(ul)}
+    if(o.src){const d=el("details");d.append(el("summary",null,"看原文"),el("p","src",o.src),el("p","page",o.page));v.append(d)}
+    sc.append(v,el("p",null,o.who));
+    if(S.step==="r1"){sc.append(el("p","muted",o.v==="out"?"這一世你已出局，但劇情繼續。請抬頭看台上。":"請抬頭看台上，劇情繼續。"));
+      const b=el("button","btn","台上開第二題時，再按這裡");b.onclick=()=>go("c2");sc.append(b)}
+    else{const b=el("button","btn","看我這一世的結局");b.onclick=()=>go("end");sc.append(b)}
+  }
+  if(S.step==="end"){
+    const a=DATA.c1.opts[S.c1],b=DATA.c2.opts[S.c2];
+    const out=a.v==="out"?"第一關":(b.v==="out"?"第二關":null);
+    sc.append(el("div","eyebrow","你這一世的結局"),el("h1",null,out?"出局於"+out:"暫時存活"));
+    [["抉擇一",a],["抉擇二",b]].forEach(([n,o])=>{const r=el("div","row");r.append(el("b",null,n+"　"+o.k+"・"+o.t),el("span",null,o.big));sc.append(r)});
+    const s=el("div","sys");s.append(el("p",null,"真正的義縱：抉擇一選 A，抉擇二選 B。"));
+    s.append(el("p","src","以為廢格沮事，弃縱市。"),el("p","page","《史記・酷吏列傳》頁3147"));sc.append(s);
+    sc.append(el("p","muted","請抬頭看台上，接下來是另一位酷吏的故事。"));
+    const r=el("button","btn ghost","重新開始");r.onclick=()=>{S.c1=null;S.c2=null;go("start")};sc.append(r);
+  }
+  sc.append(el("p","note","第 3 集《以惡治惡，路不拾遺》互動頁。原文依中華書局點校本《史記》卷一二二；標「待核」者尚未逐字核對。"));
+}
+render();
+</script>
+</body></html>
