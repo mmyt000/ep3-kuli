@@ -137,12 +137,11 @@ const Q={
     opts:[{k:"A",t:"不管了！直接派人追殺成信，決不讓仇家活著離開！",d:""},{k:"B",t:"上林苑乃皇帝的私人禁地，應先稟報皇上後再行動。",d:""}],
     src:"為右扶風，坐怨成信，信亡藏上林中，宣使郿令格殺信，吏卒格信時，射中上林苑門，宣下吏詆罪，以為大逆，當族，自殺。"}
 };
-const ORDER=["zd1","zd2","zt","c1","c2","c3","jx"];
+const ORDER=["zd1","zd2","zt","c1","c2","jx"];
 const PEOPLE={
   "郅都":{qs:["zd1","zd2"],src:"都為人勇，有氣力，公廉，不發私書，問遺無所受，請寄無所聽。",plain:"為人勇敢、公正廉潔：私人信件不拆，送禮不收，說情不聽。"},
   "張湯":{qs:["zt"],src:"所治即上意所欲罪，予監史深禍者；即上意所欲釋，與監史輕平者。",plain:"皇上想治罪的，交給嚴苛的屬官；皇上想放過的，交給寬平的屬官。"},
   "義縱":{qs:["c1","c2"],src:"治敢行，少蘊藉，縣無逋事，舉為第一。遷為長陵及長安令，直法行治，不避貴戚。",plain:"做事敢衝、不講情面；依法辦事，不避皇親國戚。"},
-  "王溫舒":{qs:["c3"],src:"溫舒為人讇，善事有埶者；即無埶者，視之如奴。",plain:"為人諂媚，善於侍奉有權勢的人；對沒權勢的人，當奴僕看待。"},
   "減宣":{qs:["jx"],src:"使治主父偃及治淮南反獄，所以微文深詆，殺者甚衆，稱為敢決疑。",plain:"審大案時用細微條文苛刻入罪，殺人很多，被稱為敢於判決疑案。"}
 };
 
@@ -266,7 +265,7 @@ function finalScreen(sc){
   if(top.length>1){const m=Math.max(...top.map(r=>r.hit.length));top=top.filter(r=>r.hit.length===m)}
   sc.append(el("div","eyebrow","重生結算"));
   if(!top.length){
-    sc.append(el("h2",null,"你的選擇，和五位酷吏都不一樣"),el("p",null,"每一題，史書裡的酷吏都選了另一條路。"));
+    sc.append(el("h2",null,"你的選擇，和四位酷吏都不一樣"),el("p",null,"每一題，史書裡的酷吏都選了另一條路。"));
   }else{
     sc.append(el("p",null,"依你的選擇和史書記載比對，你最像："));const pr=el("div","portraits");top.forEach(r=>pr.append(portrait(r.name,true)));sc.append(pr,el("div","who",top.map(r=>r.name).join("、")));
     top.forEach(r=>{
