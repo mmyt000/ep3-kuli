@@ -53,7 +53,7 @@ summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--red)}
 .addrow input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-width:0}
 .addrow button{flex:none;width:auto;margin:0;padding:10px 16px;font-size:15px}
 .who{font-family:var(--serif);font-weight:900;font-size:48px;color:var(--red);line-height:1.1;margin:6px 0}
-.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--red)}
+.portrait{margin:0 auto 6px;text-align:center}.portrait img{display:block;margin:0 auto;height:150px;width:auto;max-width:100%;object-fit:contain}.portrait figcaption{font-size:11px;color:var(--soft)}border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--red)}
 @media (prefers-reduced-motion:no-preference){.screen{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
 
 /* Big screen views */
@@ -165,78 +165,80 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const app=document.getElementById("app");
 
 /* ================= PHONE ================= */
-const STEPS=["start","zd1","w_zd1","zd2","w_zd2","zt","w_zt","c1","r1","c2","r2","yz","c3","r3","jx","w_jx","cloud","final"];
-const DOTS=["zd1","zt","c1","c3","jx","cloud","final"];
-const S={step:"start",pick:null,ans:{},words:[],sent:false};
-try{const s=JSON.parse(sessionStorage.getItem("kuli_all_v1")||"null");if(s)Object.assign(S,s)}catch(e){}
-const save=()=>{try{sessionStorage.setItem("kuli_all_v1",JSON.stringify(S))}catch(e){}};
-function go(step){S.step=step;S.pick=null;save();renderPhone();window.scrollTo(0,0)}
-const nextOf=s=>STEPS[STEPS.indexOf(s)+1];
-function topBar(){const t=el("div","top");t.append(el("span",null,"重生系統・酷吏列傳"));const d=el("div","dots");
-  DOTS.forEach(k=>d.append(el("i",STEPS.indexOf(S.step)>=STEPS.indexOf(k)?"on":"")));t.append(d);return t}
+/* 同步模式：台上簡報寫入 kuli/stage = {slide, active, ts}。active 是題目 id（zd1 zd2 zt c1 c2 c3 jx）、"cloud"、"final" 或 null。
+   手機只在 active 指到某個互動時開放操作，其餘時間顯示「請看簡報」。 */
+const IMG={"郅都":"img/zhidu.webp","張湯":"img/zhangtang.webp","義縱":"img/yizong.webp","王溫舒":"img/wangwenshu.webp","減宣":"img/jianxuan.webp"};
+const S={pick:null,pickFor:null,ans:{},words:[],sent:false,manual:false,mstep:0};
+try{const s=JSON.parse(sessionStorage.getItem("kuli_sync_v1")||"null");if(s)Object.assign(S,s)}catch(e){}
+const save=()=>{try{sessionStorage.setItem("kuli_sync_v1",JSON.stringify(S))}catch(e){}};
+let STAGE={active:null,slide:null},STAGE_OK=false,lastActive;
+const MANUAL=[...ORDER,"cloud","final"];
+const current=()=>S.manual?MANUAL[S.mstep]:STAGE.active;
+function topBar(){const t=el("div","top");t.append(el("span",null,"重生系統・酷吏列傳"));
+  const d=el("span",null,S.manual?"自行作答模式":(STAGE_OK?"● 已連線":"連線中……"));t.append(d);return t}
+function portrait(name,big){const f=el("figure","portrait"+(big?" big":""));const im=el("img");im.src=IMG[name];im.alt=name+"（想像圖）";f.append(im,el("figcaption",null,name+"・想像圖"));return f}
 function srcBox(text,page){const d=el("details");d.append(el("summary",null,"看原文"),el("p","src",text),el("p","page","《史記・酷吏列傳》"+(page?page:"")));return d}
 function sendVote(q,i){if(FB)FB.set(FB.r("votes/"+q+"/"+UID),i).catch(()=>{})}
+function manualNext(sc,label){if(!S.manual)return;const b=el("button","btn ghost",label||"下一題");b.onclick=()=>{S.mstep=Math.min(S.mstep+1,MANUAL.length-1);S.pick=null;save();renderPhone();scrollTo(0,0)};sc.append(b)}
 
 function askScreen(sc,id){
-  const c=Q[id];sc.append(el("div","eyebrow",c.tag),el("h2",null,c.title));
+  const c=Q[id];sc.append(portrait(c.owner),el("div","eyebrow",c.tag),el("h2",null,c.title));
   if(c.kind==="calc"){const s=el("div","sys");c.sit.forEach(x=>s.append(el("p",null,x)));s.append(el("p","muted",c.sitNote));sc.append(s)}
   if(c.pre){const s=el("div","sys");s.append(el("p",null,c.pre));sc.append(s)}
   if(c.q)sc.append(el("p",null,c.q));
+  const pick=S.pickFor===id?S.pick:null;
   const box=el("div","opts");
-  c.opts.forEach((o,i)=>{const b=el("button","opt");b.setAttribute("aria-pressed",S.pick===i?"true":"false");
+  c.opts.forEach((o,i)=>{const b=el("button","opt");b.setAttribute("aria-pressed",pick===i?"true":"false");
     b.append(el("span","k",o.k));const w=el("span");if(o.lb)w.append(el("span","lb",o.lb));w.append(el("span","t",o.t));if(o.d)w.append(el("span","d",o.d));b.append(w);
-    b.onclick=()=>{S.pick=i;save();renderPhone()};box.append(b)});
+    b.onclick=()=>{S.pick=i;S.pickFor=id;save();renderPhone()};box.append(b)});
   sc.append(box);
   if(c.diff)sc.append(el("p","muted",c.diff));
-  const ok=el("button","btn","確定，就這麼做");ok.disabled=S.pick===null;
-  ok.onclick=()=>{S.ans[id]=S.pick;sendVote(id,S.pick);go(nextOf(S.step))};sc.append(ok);
+  const ok=el("button","btn","確定，就這麼做");ok.disabled=pick===null;
+  ok.onclick=()=>{S.ans[id]=pick;S.pick=null;S.pickFor=null;sendVote(id,pick);save();renderPhone();scrollTo(0,0)};sc.append(ok);
 }
-function renderPhone(){
-  app.replaceChildren();const sc=el("div","screen");app.append(topBar(),sc);const st=S.step;
-  if(st==="start"){
-    sc.append(el("div","eyebrow","叮！重生系統已啟動"),el("h1",null,"這一世，你是酷吏"));
-    sc.append(el("p",null,"等一下你會依序重生成郅都、張湯、義縱、王溫舒、減宣，在他們人生的關鍵時刻替他們做決定。"));
-    const s=el("div","sys");s.append(el("p",null,"玩法"));const ul=el("ul");
-    ["每題選完就送出，答案在台上揭曉","台上開下一題時，再按「下一題」","最後會告訴你：你最像哪一位酷吏"].forEach(x=>ul.append(el("li",null,x)));s.append(ul);sc.append(s);
-    const b=el("button","btn","等台上開題，再按這裡");b.onclick=()=>go("zd1");sc.append(b);
-  }
-  if(Q[st])askScreen(sc,st);
-  if(st.startsWith("w_")){
-    const id=st.slice(2),c=Q[id],o=c.opts[S.ans[id]];
-    sc.append(el("div","eyebrow",c.tag),el("h2",null,"已送出"));
-    const s=el("div","sys");s.append(el("p",null,"你選了 "+o.k+"・"+(o.lb?o.lb+"："+o.t:o.t)));sc.append(s);
-    sc.append(el("p","muted","答案請看台上。"));
-    const b=el("button","btn","台上開下一題時，按這裡");b.onclick=()=>go(nextOf(st));sc.append(b);
-  }
-  if(st==="r1"||st==="r2"||st==="r3"){
-    const id="c"+st[1],c=Q[id],o=c.opts[S.ans[id]];
-    sc.append(el("div","eyebrow",c.tag+"　你選了 "+o.k+"・"+o.t),el("h2",null,"你的盤算"));
+function answeredScreen(sc,id){
+  const c=Q[id],o=c.opts[S.ans[id]];
+  sc.append(portrait(c.owner),el("div","eyebrow",c.tag+"　你選了 "+o.k+"・"+(o.lb||o.t)));
+  if(c.kind==="calc"){
+    sc.append(el("h2",null,"你的盤算"));
     const v=el("div","verdict"),ul=el("ul","chain");
     const li1=el("li");li1.append(el("span",null,"理由"),el("div",null,o.why+(o.whyPage?"（"+o.whyPage+"）":"")));ul.append(li1);
     const li2=el("li","g");li2.append(el("span",null,"後果"),el("div",null,o.guess+(o.guessPage?"（"+o.guessPage+"）":"")));ul.append(li2);
-    v.append(ul,el("span","badge","依史推演"));sc.append(v,el("p","muted","答案在台上揭曉，請抬頭。"));
-    const label={r1:"台上開下一題時，按這裡",r2:"台上揭曉後，按這裡看義縱的結局",r3:"台上開下一題時，按這裡"}[st];
-    const b=el("button","btn",label);b.onclick=()=>go(nextOf(st));sc.append(b);
+    v.append(ul,el("span","badge","依史推演"));sc.append(v);
+  }else{
+    sc.append(el("h2",null,"已送出"));const s=el("div","sys");s.append(el("p",null,"你選了 "+o.k+"・"+(o.lb?o.lb+"："+o.t:o.t)));sc.append(s);
   }
-  if(st==="yz"){
-    const dead=S.ans.c2===Q.c2.real;
-    sc.append(el("div","eyebrow","義縱篇的結局"),el("h1",null,dead?"出局・棄市":"暫時存活"));
-    ["c1","c2"].forEach(k=>{const c=Q[k],o=c.opts[S.ans[k]],r=c.opts[c.real];const row=el("div","row");
-      row.append(el("b",null,c.tag.split("・")[1]),el("span",null,"你："+o.k+"・"+o.t+"　義縱："+r.k+"・"+r.t));sc.append(row)});
-    ["c1","c2"].forEach(k=>{const s=el("div","sys");s.append(el("p",null,Q[k].line),srcBox(Q[k].src,Q[k].page));sc.append(s)});
-    sc.append(el("p","muted",dead?"你和義縱走了同一條路。":"史書沒有你這條路的結局，以上是依史推演。"));
-    const b=el("button","btn","台上開下一題時，按這裡");b.onclick=()=>go("c3");sc.append(b);
-  }
-  if(st==="cloud")cloudInput(sc);
-  if(st==="final")finalScreen(sc);
-  sc.append(el("p","note","《史記・酷吏列傳》小組報告互動頁。原文依中華書局點校本《史記》卷一二二。"));
+  sc.append(el("p","muted","答案請看台上。"));manualNext(sc);
 }
-function cloudInput(sc){
+function lockScreen(sc){
+  const w=el("div","lock");
+  w.append(el("div","eyebrow","叮！重生系統已連線"),el("div","big","請看簡報"),
+    el("p","muted",Object.keys(S.ans).length?"台上開放下一個互動時，這裡會自動切換。":"等台上開放互動時，這裡會自動切換，不用重新整理。"));
+  sc.append(w);
+  const n=Object.keys(S.ans).length;if(n)sc.append(el("p","muted","你已作答 "+n+" 題。"));
+  const d=el("details");d.append(el("summary",null,"畫面一直沒切換？"));
+  d.append(el("p","muted","如果台上已經開題，手機還停在這裡，可以改成自己作答。"));
+  const b=el("button","btn ghost","改成自己作答");b.onclick=()=>{S.manual=true;S.mstep=Math.max(0,MANUAL.findIndex(k=>S.ans[k]==null));save();renderPhone()};d.append(b);sc.append(d);
+}
+function renderPhone(){
+  app.replaceChildren();const sc=el("div","screen");app.append(topBar(),sc);const a=current();
+  if(a&&Q[a]){if(S.ans[a]==null)askScreen(sc,a);else answeredScreen(sc,a)}
+  else if(a==="cloud"){cloudInput(sc);manualNext(sc,"看結果")}
+  else if(a==="final")finalScreen(sc);
+  else lockScreen(sc);
+  sc.append(el("p","note","《史記・酷吏列傳》小組報告互動頁。原文依中華書局點校本《史記》卷一二二。人物圖為想像圖，史書未記載外貌。"));
+}
+function watchStage(){
+  if(!FB)return;
+  FB.onValue(FB.r("stage"),s=>{const v=s.val()||{};STAGE={active:v.active||null,slide:v.slide??null};STAGE_OK=true;
+    if(S.manual&&STAGE.active){S.manual=false;save()}
+    if(STAGE.active!==lastActive){lastActive=STAGE.active;renderPhone();scrollTo(0,0)}else renderPhone()},()=>{STAGE_OK=false;renderPhone()});
+}function cloudInput(sc){
   sc.append(el("div","eyebrow","參與互動彩蛋"),el("h2",null,"關於酷吏你會想到甚麼？"));
   if(S.sent){
     const s=el("div","sys");s.append(el("p",null,"已送出："+S.words.join("、")));sc.append(s);
     sc.append(el("p","muted","請抬頭看大螢幕。"));
-    const b=el("button","btn","看看你最像哪一位酷吏");b.onclick=()=>go("final");sc.append(b);return;
+    return;
   }
   sc.append(el("p","muted","每人只能送一個詞或字：點選建議字詞，或自己輸入。越多人選的字會越大。"));
   const chips=el("div","chips");
@@ -254,7 +256,7 @@ function cloudInput(sc){
     try{await FB.set(FB.r("words/"+UID),{w:S.words[0],u:UID,t:Date.now()});S.sent=true;save();renderPhone()}
     catch(e){send.disabled=false;send.textContent="送出失敗，再按一次"}};
   sc.append(send);
-  const skip=el("button","btn ghost","跳過，直接看結果");skip.onclick=()=>go("final");sc.append(skip);
+  
 }
 function finalScreen(sc){
   const res=Object.entries(PEOPLE).map(([name,p])=>{const done=p.qs.filter(q=>S.ans[q]!=null);const hit=done.filter(q=>S.ans[q]===Q[q].real);
@@ -266,7 +268,7 @@ function finalScreen(sc){
   if(!top.length){
     sc.append(el("h2",null,"你的選擇，和五位酷吏都不一樣"),el("p",null,"每一題，史書裡的酷吏都選了另一條路。"));
   }else{
-    sc.append(el("p",null,"依你的選擇和史書記載比對，你最像："),el("div","who",top.map(r=>r.name).join("、")));
+    sc.append(el("p",null,"依你的選擇和史書記載比對，你最像："));const pr=el("div","portraits");top.forEach(r=>pr.append(portrait(r.name,true)));sc.append(pr,el("div","who",top.map(r=>r.name).join("、")));
     top.forEach(r=>{
       const s=el("div","sys");
       s.append(el("p",null,"原因：你在 "+r.done.length+" 題中，有 "+r.hit.length+" 題和"+r.name+"做了一樣的決定。"));
@@ -279,7 +281,7 @@ function finalScreen(sc){
   ORDER.forEach(q=>{const c=Q[q];if(S.ans[q]==null)return;const o=c.opts[S.ans[q]],r=c.opts[c.real];const row=el("div","row");
     const same=S.ans[q]===c.real;row.append(el("b",null,c.tag));const sp=el("span",same?"same":null,"你 "+o.k+"／"+c.owner+" "+r.k+(same?"　相同":""));row.append(sp);sc.append(row)});
   sc.append(el("p","note","比對方式：看你的選擇和每位酷吏在史書中的實際選擇相同的比例；同分時取相同題數多的。這是依史書記載的比對，不是心理測驗。"));
-  const again=el("button","btn ghost","重新開始");again.onclick=()=>{S.ans={};S.words=[];S.sent=false;go("start")};sc.append(again);
+  sc.append(el("div","eyebrow","重生體驗結束，謝謝參與"));
 }
 
 /* ================= BIG SCREEN ================= */
@@ -348,13 +350,18 @@ function adminMode(){
     const b=el("button","btn","進入");b.onclick=()=>{if(i.value===ADMIN_PIN){try{sessionStorage.setItem("kuli_admin",ADMIN_PIN)}catch(e){}adminMode()}else i.value=""};
     i.onkeydown=e=>{if(e.key==="Enter")b.click()};row.append(i,b);app.append(row);return}
   if(!FB){app.replaceChildren(el("h2",null,"尚未設定 Firebase"));return}
-  let words={},banned={},votes={};
+  let words={},banned={},votes={},stage={};
   const base=location.origin+location.pathname;
   const draw=()=>{
     app.replaceChildren();app.append(el("div","eyebrow","管理頁"),el("h2",null,"文字雲審核與投票統計"));
     const links=el("div","sys");links.append(el("p",null,"大螢幕網址（投影或嵌入用）"));
     [["文字雲",base+"?screen=cloud"],...ORDER.map(q=>[Q[q].tag+" 投票",base+"?screen=vote&q="+q])].forEach(([t,u])=>{const p=el("p","muted");const a=el("a",null,t+"："+u);a.href=u;a.target="_blank";p.append(a);links.append(p)});
     app.append(links);
+    const ctl=el("div","sys");ctl.append(el("p",null,"手機開放控制（備案）：目前開放 → "+(stage.active?(Q[stage.active]?Q[stage.active].tag:stage.active):"無（手機顯示請看簡報）")+(stage.slide!=null?"　｜簡報第 "+stage.slide+" 頁":"")));
+    const cb=el("div","chips");
+    [[null,"鎖住（請看簡報）"],...ORDER.map(q=>[q,Q[q].tag]),["cloud","文字雲"],["final","最像哪位酷吏"]].forEach(([k,t])=>{const b=el("button","chip",t);b.setAttribute("aria-pressed",(stage.active||null)===k?"true":"false");
+      b.onclick=()=>FB.set(FB.r("stage"),{slide:null,active:k,ts:Date.now(),by:"admin"});cb.append(b)});
+    ctl.append(cb,el("p","muted","簡報有自動同步時不用按；簡報沒同步或當掉時，由這裡手動開放。"));app.append(ctl);
     const g=el("div","grid2");
     const cnt={};Object.values(words).forEach(v=>{const w=clean(v&&v.w);if(!w)return;(cnt[w]=cnt[w]||new Set()).add(v.u)});
     const wbox=el("div");wbox.append(el("h2",null,"字詞（點「ban」就從大螢幕消失）"));
@@ -376,12 +383,12 @@ function adminMode(){
   };
   FB.onValue(FB.r("words"),s=>{words=s.val()||{};draw()});
   FB.onValue(FB.r("banned"),s=>{banned=s.val()||{};draw()});
-  FB.onValue(FB.r("votes"),s=>{votes=s.val()||{};draw()});
+  FB.onValue(FB.r("votes"),s=>{votes=s.val()||{};draw()});FB.onValue(FB.r("stage"),s=>{stage=s.val()||{};draw()});
 }
 
 /* ================= boot ================= */
 const scr=params.get("screen"),adm=params.has("admin");
 if(!scr&&!adm)renderPhone();
-initFB().then(()=>{if(scr)screenMode(scr);else if(adm)adminMode();else renderPhone()});
+initFB().then(()=>{if(scr)screenMode(scr);else if(adm)adminMode();else{renderPhone();watchStage()}});
 </script>
 </body></html>
