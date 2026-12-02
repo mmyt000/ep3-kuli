@@ -1,195 +1,387 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>重生系統：義縱篇</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>重生系統：酷吏列傳</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
-/* Layout: one phone-width column, one screen at a time, like a palace-drama game's dialogue card */
+/* Phone: one column, one screen at a time. Screen/admin views: full window. Palette follows the group deck: paper beige, ink, deep red. */
 :root{
-  --paper:#ffffff; --ink:#1f1f1f; --soft:#6f6a66; --line:#ebe7e3;
-  --brick:#b5472f; --brick-bg:#f8ece8; --jade:#3f7a68; --jade-bg:#e8f2ee; --amber:#9a6b12; --amber-bg:#fbf1dc;
+  --paper:#f6f2ea; --card:#fffdf8; --ink:#1f1b16; --soft:#6f665c; --line:#e4dccf;
+  --red:#7a1919; --red-bg:#f3e4e1; --amber:#8a6420; --amber-bg:#f6ecd8; --jade:#3f6b5c;
   --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
   --serif:"Noto Serif TC","PMingLiU","Songti TC",serif;
   color-scheme:light;
 }
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:460px;margin:0 auto;padding-block:20px 40px;min-height:100%}
+.wrap{max-width:460px;margin:0 auto;padding-block:20px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--soft);letter-spacing:.08em;margin-bottom:18px}
-.dots{display:flex;gap:6px}.dots i{width:22px;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--brick)}
-h1{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.2;margin:8px 0 10px;text-wrap:balance}
-h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.3;margin:4px 0 12px;text-wrap:balance}
-.eyebrow{font-size:12px;font-weight:700;color:var(--brick);letter-spacing:.15em}
+.dots{display:flex;gap:5px}.dots i{width:18px;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--red)}
+h1{font-family:var(--serif);font-weight:900;font-size:32px;line-height:1.25;margin:8px 0 10px;text-wrap:balance}
+h2{font-family:var(--serif);font-weight:900;font-size:23px;line-height:1.35;margin:4px 0 12px;text-wrap:balance}
+.eyebrow{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.15em}
 p{margin:0 0 12px}
 .muted{color:var(--soft);font-size:14px}
-.sys{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:0 8px 24px rgba(31,31,31,.06)}
-.sys b{color:var(--brick)}
+.sys{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
 .sys ul{margin:6px 0 0;padding-left:1.1em}.sys li{margin-bottom:6px}
 .opts{display:grid;gap:10px;margin:16px 0}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;background:var(--paper);
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;background:var(--card);
   border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-.opt .k{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--brick);line-height:1.2;flex:none;width:20px}
+.opt .k{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--red);line-height:1.2;flex:none;width:20px}
+.opt .lb{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px}
 .opt .t{font-weight:700}.opt .d{font-size:14px;color:var(--soft);display:block;margin-top:2px}
-.opt[aria-pressed="true"]{border-color:var(--brick);background:var(--brick-bg)}
-.opt:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--red);background:var(--red-bg)}
+.opt:focus-visible,.btn:focus-visible,summary:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:14px;
-  background:var(--ink);color:var(--paper);cursor:pointer;margin-top:8px}
+  background:var(--ink);color:#fff;cursor:pointer;margin-top:8px}
 .btn[disabled]{opacity:.35;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.verdict{border-radius:16px;padding:18px 18px 14px;margin:6px 0 14px}
-.verdict.up{background:var(--jade-bg)}.verdict.out{background:var(--brick-bg)}.verdict.hold{background:var(--amber-bg)}
-.verdict .big{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.1}
-.verdict.up .big{color:var(--jade)}.verdict.out .big{color:var(--brick)}.verdict.hold .big{color:var(--amber)}
-.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin:10px 0 8px}
-.b-fact{background:var(--jade);color:#fff}.b-guess{background:var(--amber);color:#fff}
-.chain{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:14px}
+.verdict{border-radius:16px;padding:16px 18px 12px;margin:6px 0 14px;background:var(--amber-bg)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin:10px 0 4px;background:var(--amber);color:#fff}
+.chain{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;font-size:14px}
 .chain li{display:flex;gap:8px}.chain li span{flex:none;font-weight:700;width:3em;color:var(--soft)}
 .chain li.g span{color:var(--amber)}
 details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--brick)}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--red)}
 .src{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.8;margin:10px 0 4px}
 .page{font-size:12px;color:var(--soft)}
-.wait{text-align:center;padding-top:40px}
-.wait .icon{font-family:var(--serif);font-size:56px;font-weight:900;color:var(--brick);line-height:1}
 .note{font-size:12px;color:var(--soft);margin-top:18px;line-height:1.5}
-.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
-.row b{flex:none}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.row b{flex:none}.row span{text-align:right}
+.row .same{color:var(--red);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--red);background:var(--red);color:#fff}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-width:0}
+.addrow button{flex:none;width:auto;margin:0;padding:10px 16px;font-size:15px}
+.who{font-family:var(--serif);font-weight:900;font-size:48px;color:var(--red);line-height:1.1;margin:6px 0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--red)}
 @media (prefers-reduced-motion:no-preference){.screen{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* Big screen views */
+body.screenmode{padding:0;overflow:hidden;width:100vw;height:100vh}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.stage .ttl{position:absolute;left:0;right:0;top:4vh;text-align:center;font-family:var(--serif);font-weight:900;font-size:5.2vh;color:var(--ink)}
+.stage .hint{position:absolute;left:0;right:0;bottom:2.4vh;text-align:center;font-size:2vh;color:var(--soft)}
+.cloud{position:absolute;left:4vw;right:4vw;top:13vh;bottom:7vh}
+.cloud span{position:absolute;white-space:nowrap;font-family:var(--serif);font-weight:900;line-height:1;transition:left .6s,top .6s,font-size .6s,opacity .6s}
+.vote{position:absolute;left:10vw;right:10vw;top:20vh;display:grid;gap:4vh}
+.vote .o{font-family:var(--serif);font-weight:900;font-size:4vh}
+.vote .o small{font-family:var(--sans);font-weight:700;font-size:2.6vh;color:var(--soft);margin-left:1vw}
+.vote .b{height:5vh;background:var(--line);border-radius:1vh;overflow:hidden;margin-top:1vh}
+.vote .b i{display:block;height:100%;background:var(--red);transition:width .6s}
+/* Admin */
+.admin{max-width:900px}
+.admin table{width:100%;border-collapse:collapse;font-size:15px}
+.admin td,.admin th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.admin td button{font:inherit;font-size:13px;border:1px solid var(--ink);background:var(--card);border-radius:6px;padding:2px 10px;cursor:pointer}
+.admin tr.banned td{color:var(--soft);text-decoration:line-through}
+.admin tr.banned td:last-child{text-decoration:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
 </style></head><body>
 
 <div class="wrap" id="app"></div>
 
-<script>
-const DATA={
-  c1:{
-    tag:"抉擇一・南陽",
-    who:"你是義縱，剛調任南陽太守。",
-    sit:["南陽住著前任酷吏寧成：人稱「寧見乳虎，無值寧成之怒」，越獄回鄉後役使數千家，在地方上「威重於郡守」。","你走到關口，寧成竟然側著身子、恭恭敬敬地出來迎接你。"],
-    sitNote:"「寧見乳虎」「側行送迎」見頁3145；「役使數千家」「威重於郡守」見頁3135。",
-    q:"你怎麼回應？",
-    real:2,
-    opts:[
-      {k:"A",t:"回禮結交",d:"借他的勢力，在南陽好辦事。",
-       why:"寧成在地方上「威重於郡守」；你學的是郅都，而郅都當年也對寧成「善遇，與結驩」。",whyPage:"頁3134–3135、3146–3147",
-       guess:"上任順利，但寧成「持吏長短」，你也可能被他握住把柄。",guessPage:"頁3135"},
-      {k:"B",t:"表面客氣，暗中蒐證",d:"先穩住他，證據齊了再辦。",
-       why:"他「役使數千家」「出從數十騎」，硬碰有風險。",whyPage:"頁3135",
-       guess:"比較穩，但給了他找靠山的時間。"},
-      {k:"C",t:"不還禮，到郡就查辦寧家",d:"前輩又如何，有罪就辦。",
-       why:"你在長安連太后外孫都抓；寧成曾「詐刻傳出關」，本身有罪。",whyPage:"頁3145、3135",
-       guess:"南陽的豪強會怕你，皇上也欣賞敢辦的官（他曾對你「以為能」）；但寧成做過中尉、內史，當面不給前輩面子，等於在朝中樹敵。",guessPage:"頁3145、3134–3135"},
-      {k:"D",t:"先上書請示朝廷",d:"他做過九卿級的官，讓皇帝決定。",
-       why:"寧成做過中尉、內史，朝中有人脈。",whyPage:"頁3134–3135",
-       guess:"把決定交給皇帝，但武帝看重的是「能」，你可能被認為不夠果斷。"}
-    ],
-    reveal:{line:"義縱選了 C：當場不給面子，一到郡就把寧家整垮。",src:"然縱氣盛，弗為禮。至郡，遂案寧氏，盡破碎其家。成坐有罪，及孔、暴之屬皆犇亡，南陽吏民重足一迹。",page:"《史記・酷吏列傳》頁3145–3146"}
-  },
-  c2:{
-    tag:"抉擇二・告緡",
-    who:"你是右內史義縱。",
-    sit:["皇帝已經記恨你：他突然要去甘泉宮，路很多沒修好。","楊可正在主辦告緡，他的人在你的轄區辦事，你認為這是擾民。"],
-    sitNote:"「道多不治……嗛之」見頁3146；「縱以為此亂民」見頁3147。",
-    q:"你怎麼做？",
-    real:1,
-    opts:[
-      {k:"A",t:"配合朝廷",d:"皇帝要的，照辦。",
-       why:"皇帝已經「嗛之」，再違逆風險更大。",whyPage:"頁3146",
-       guess:"也許保住官位，但皇帝的記恨不會消失。"},
-      {k:"B",t:"把楊可的人抓起來",d:"這是擾民，我管的地方我說了算。",
-       why:"「縱以為此亂民」；你一向不避權貴。",whyPage:"頁3147、3145",
-       guess:"你守住了轄區，也守住自己不避權貴的作風；但告緡是朝廷推的政策，抓辦事的人等於擋詔令，而皇上已經記恨你。",guessPage:"頁3146–3147"},
-      {k:"C",t:"上書勸阻，但不動手",d:"走正式管道，不直接違抗詔令。",
-       why:"可以表達反對，又不算公然抗命。",
-       guess:"史書沒有這條路；仍可能觸怒已經記恨你的皇帝。"}
-    ],
-    reveal:{line:"義縱選了 B，被判阻撓詔令，斬首示眾。",src:"至冬，楊可方受告緡，縱以為此亂民，部吏捕其為可使者。天子聞，使杜式治，以為廢格沮事，弃縱市。",page:"《史記・酷吏列傳》頁3147"}
-  }
-,c3:{
-    tag:"抉擇三・大宛",
-    who:"你是王溫舒，朝廷要徵調你的爪牙華成。",
-    sit:["皇上要打大宛，下詔徵調各地的「豪吏」從軍。","你最得力的爪牙華成在名單上。你一路靠爪牙辦事，交出去，你的左右手就沒了。"],
-    sitNote:"「會宛軍發，詔徵豪吏」見頁3150；「以為爪牙」見頁3147。華成在名單上、左右手等說法為劇情包裝。",
-    q:"你怎麼回應？",
-    real:1,
-    opts:[
-      {k:"A",t:"交人",d:"照詔令辦，左右手沒了再找。",
-       why:"這是詔令，違抗風險大。",
-       guess:"保住自己，但少了最得力的爪牙。"},
-      {k:"B",t:"把華成藏起來",d:"他是我辦事的左右手。",
-       why:"你一路靠爪牙辦事。",whyPage:"頁3147",
-       guess:"保住左右手，但等於違抗詔令；你得罪過的人也可能趁機告你。"},
-      {k:"C",t:"上書請求留下他",d:"走正式管道，說明他不可或缺。",
-       why:"不算公然抗命。",
-       guess:"皇上可能不准，還會注意到你在護短。"}
-    ],
-    reveal:{line:"王溫舒選了 B：藏起華成，又被告發收受「員騎」的錢等貪贓事，罪當滅族而自殺，史稱「五族」。",src:"會宛軍發，詔徵豪吏，溫舒匿其吏華成，及人有變告溫舒受員騎錢，他姦利事，罪至族，自殺。其時兩弟及兩婚家亦各自坐他罪而族。光祿徐自為曰：「悲夫，夫古有三族，而王溫舒罪至同時而五族乎！」",page:"《史記・酷吏列傳》頁3150–3151"}
-  }
-};
-const S={step:"start",c1:null,c2:null,c3:null,pick:null};
-try{const s=JSON.parse(sessionStorage.getItem("ep3v9")||"null");if(s)Object.assign(S,s)}catch(e){}
-const save=()=>{try{sessionStorage.setItem("ep3v9",JSON.stringify(S))}catch(e){}};
-const app=document.getElementById("app");
-const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
-const STEPS=["start","c1","r1","c2","r2","yz","c3","r3","end"];
-function topBar(){const t=el("div","top");t.append(el("span",null,"EP.03　以惡治惡"));const d=el("div","dots");
-  ["c1","c2","c3","end"].forEach(k=>{d.append(el("i",STEPS.indexOf(S.step)>=STEPS.indexOf(k)?"on":""))});t.append(d);return t}
-function go(step){S.step=step;S.pick=null;save();render();window.scrollTo(0,0)}
-function srcBox(r){const d=el("details");d.append(el("summary",null,"看原文"),el("p","src",r.src),el("p","page",r.page));return d}
-const NEXT={c1:"r1",c2:"r2",c3:"r3"};
+<script type="module">
+/* ============ 設定區（只需要改這裡） ============ */
+// 1) Firebase 設定：在 Firebase 主控台「專案設定 → 你的應用程式」複製 firebaseConfig 貼進來。沒填時網站照樣能玩，只是不能投票統計與文字雲。
+const FIREBASE_CONFIG = { apiKey: "AIzaSyCLmw_pg534enHORlDnnHVPCNtJaV3xjgc", authDomain: "kuli-8557e.firebaseapp.com", databaseURL: "https://kuli-8557e-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "kuli-8557e", storageBucket: "kuli-8557e.firebasestorage.app", messagingSenderId: "959759184565", appId: "1:959759184565:web:943bca9bd47f7bc4db04fc", measurementId: "G-QQ6XRRFST3" };
+// 2) 管理頁密碼（?admin 進入；只是防誤觸，不是真正的保全）
+const ADMIN_PIN = "1220";
+// 3) 文字雲的建議字詞（觀眾也可以自己輸入）
+const SUGGEST = ["不寒而栗","路不拾遺","以惡治惡","嚴刑峻法","殘酷","忠臣","皇帝的刀","權力","恐懼","效率","悲劇","背鍋"];
+const MAX_WORDS = 1, MAX_LEN = 8;
+/* =============================================== */
 
-function render(){
-  app.replaceChildren();const sc=el("div","screen");app.append(topBar(),sc);
-  if(S.step==="start"){
-    sc.append(el("div","eyebrow","叮！重生系統已啟動"),el("h1",null,"這一世，你是酷吏"));
-    sc.append(el("p",null,"等一下台上會給你三次抉擇：前兩次你是義縱，第三次你是王溫舒。選完先看你的盤算，真正的答案在台上揭曉。"));
-    const s=el("div","sys");s.append(el("p",null,"本劇規則"));const ul=el("ul");
-    ["「史書明載」＝《史記》原文寫的","「依史推演」＝史書沒寫這條路，依史料推論","每個理由都附頁碼"].forEach(x=>ul.append(el("li",null,x)));s.append(ul);sc.append(s);
-    const b=el("button","btn","等台上開題，再按這裡");b.onclick=()=>go("c1");sc.append(b);
-  }
-  if(S.step==="c1"||S.step==="c2"||S.step==="c3"){
-    const c=DATA[S.step];sc.append(el("div","eyebrow",c.tag),el("h2",null,c.who));
-    const s=el("div","sys");c.sit.forEach(x=>s.append(el("p",null,x)));s.append(el("p","muted",c.sitNote));sc.append(s);
-    sc.append(el("p",null,c.q));
-    const box=el("div","opts");
-    c.opts.forEach((o,i)=>{const b=el("button","opt");b.setAttribute("aria-pressed",S.pick===i?"true":"false");
-      b.append(el("span","k",o.k));const w=el("span");w.append(el("span","t",o.t),el("span","d",o.d));b.append(w);
-      b.onclick=()=>{S.pick=i;save();render()};box.append(b)});
-    sc.append(box);
-    const ok=el("button","btn","確定，就這麼做");ok.disabled=S.pick===null;
-    ok.onclick=()=>{S[S.step]=S.pick;go(NEXT[S.step])};sc.append(ok);
-  }
-  if(S.step==="r1"||S.step==="r2"||S.step==="r3"){
-    const key="c"+S.step[1];const c=DATA[key];const o=c.opts[S[key]];
-    sc.append(el("div","eyebrow",c.tag+"　你選了 "+o.k+"・"+o.t),el("h2",null,"你的盤算"));
-    const v=el("div","verdict hold");
-    const ul=el("ul","chain");
-    const li1=el("li");li1.append(el("span",null,"理由"),el("div",null,o.why+(o.whyPage?"（"+o.whyPage+"）":"")));ul.append(li1);
-    const li2=el("li","g");li2.append(el("span",null,"後果"),el("div",null,o.guess?o.guess+(o.guessPage?"（"+o.guessPage+"）":""):"這條路的結果，等一下台上揭曉。"));ul.append(li2);
-    v.append(ul);
-    if(o.guess)v.append(el("span","badge b-guess","依史推演"));
-    sc.append(v,el("p","muted","答案在台上揭曉，請抬頭。"));
-    const label={r1:["台上開第二題時，再按這裡","c2"],r2:["台上揭曉後，按這裡看義縱的結局","yz"],r3:["台上揭曉後，按這裡看總結局","end"]}[S.step];
-    const b=el("button","btn",label[0]);b.onclick=()=>go(label[1]);sc.append(b);
-  }
-  if(S.step==="yz"){
-    const dead=S.c2===DATA.c2.real;
-    sc.append(el("div","eyebrow","義縱篇的結局"),el("h1",null,dead?"出局・棄市":"暫時存活"));
-    ["c1","c2"].forEach(k=>{const c=DATA[k],o=c.opts[S[k]],r=c.opts[c.real];const row=el("div","row");
-      row.append(el("b",null,c.tag.split("・")[1]),el("span",null,"你："+o.k+"・"+o.t+"　義縱："+r.k+"・"+r.t));sc.append(row)});
-    ["c1","c2"].forEach(k=>{const s=el("div","sys");s.append(el("p",null,DATA[k].reveal.line),srcBox(DATA[k].reveal));sc.append(s)});
-    sc.append(el("p","muted",dead?"你和義縱走了同一條路。":"史書沒有你這條路的結局，以上是依史推演。"));
-    sc.append(el("p","muted","請抬頭看台上，接下來你會變成另一位酷吏：王溫舒。"));
-    const b=el("button","btn","台上開第三題時，再按這裡");b.onclick=()=>go("c3");sc.append(b);
-  }
-  if(S.step==="end"){
-    const keys=["c1","c2","c3"];
-    const same=keys.filter(k=>S[k]===DATA[k].real).length;
-    sc.append(el("div","eyebrow","你這一世的總結局"),el("h1",null,"三題中，你選得和史書一樣的有 "+same+" 題"));
-    keys.forEach(k=>{const c=DATA[k],o=c.opts[S[k]],r=c.opts[c.real];const who=k==="c3"?"王溫舒":"義縱";const row=el("div","row");
-      row.append(el("b",null,c.tag.split("・")[1]),el("span",null,"你："+o.k+"・"+o.t+"　"+who+"："+r.k+"・"+r.t));sc.append(row)});
-    const s=el("div","sys");s.append(el("p",null,DATA.c3.reveal.line),srcBox(DATA.c3.reveal));sc.append(s);
-    sc.append(el("p","muted","義縱棄市，王溫舒五族。以惡治惡，兩條路都沒有好下場。"));
-    const r=el("button","btn ghost","重新開始");r.onclick=()=>{S.c1=null;S.c2=null;S.c3=null;go("start")};sc.append(r);
-  }
-  sc.append(el("p","note","第 3 集《以惡治惡，路不拾遺》互動頁。原文依中華書局點校本《史記》卷一二二。"));
+const Q={
+  zd1:{owner:"郅都",tag:"郅都・濟南",kind:"plain",title:"重生郅都，你會做出何種選擇？",q:"濟南瞷氏橫行，你治或不治？",diff:"生存難度 ★★★☆☆（能不能在地方立足？）",real:1,
+    opts:[{k:"A",lb:"明哲保身",t:"留一線生機",d:"收受重金只抓小嘍囉，與豪強和平共存"},{k:"B",lb:"鐵血執法",t:"依法殺無赦",d:"族滅瞷氏首惡震懾全郡"}],
+    src:"濟南瞯氏宗人三百餘家，豪猾，二千石莫能制，於是景帝乃拜都為濟南太守。至則族滅瞯氏首惡，餘皆股栗。"},
+  zd2:{owner:"郅都",tag:"郅都・臨江王",kind:"plain",title:"重生郅都，你會做出何種選擇？",q:"臨江王犯法求刀筆，你給不給？",diff:"生存難度 ★★★★★（能不能在京城活下來？）",real:1,
+    opts:[{k:"A",lb:"通融求生",t:"奉上筆墨賣人情",d:""},{k:"B",lb:"鐵面拒給",t:"下令「禁吏不予」守法紀",d:""}],
+    src:"臨江王徵詣中尉府對簿，臨江王欲得刀筆為書謝上，而都禁吏不予。"},
+  zt:{owner:"張湯",tag:"張湯・最後一步",kind:"plain",title:"下一步，你做出的選擇是？",
+    pre:"湯乃為書謝曰：「湯無尺寸功，起刀筆吏，陛下幸致為三公，無以塞責。然謀陷湯罪者，三長史也。」",real:0,
+    opts:[{k:"A",t:"自盡，以死明志",d:"為什麼？自己已經失去皇帝信任，不願再承受羞辱與審判，選擇結束自己的生命，以死證明自己的清白。　後果：永遠不知道自己是否清白。"},
+          {k:"B",t:"繼續為自己辯護，我要活下去",d:"為什麼？相信自己還有翻身的機會。　後果：可能無法翻身，死得更難看。"}],
+    src:"湯乃為書謝曰：「湯無尺寸功，起刀筆吏，陛下幸致為三公，無以塞責。然謀陷湯罪者，三長史也。」遂自殺。"},
+  c1:{owner:"義縱",tag:"義縱・南陽",kind:"calc",title:"你是義縱，剛調任南陽太守。",
+    sit:["南陽住著前任酷吏寧成：人稱「寧見乳虎，無值寧成之怒」，越獄回鄉後役使數千家，在地方上「威重於郡守」。","你走到關口，寧成竟然側著身子、恭恭敬敬地出來迎接你。"],
+    sitNote:"「寧見乳虎」「側行送迎」見頁3145；「役使數千家」「威重於郡守」見頁3135。",q:"你怎麼回應？",real:2,
+    opts:[
+      {k:"A",t:"回禮結交",d:"借他的勢力，在南陽好辦事。",why:"寧成在地方上「威重於郡守」；你學的是郅都，而郅都當年也對寧成「善遇，與結驩」。",whyPage:"頁3134–3135、3146–3147",guess:"上任順利，但寧成「持吏長短」，你也可能被他握住把柄。",guessPage:"頁3135"},
+      {k:"B",t:"表面客氣，暗中蒐證",d:"先穩住他，證據齊了再辦。",why:"他「役使數千家」「出從數十騎」，硬碰有風險。",whyPage:"頁3135",guess:"比較穩，但給了他找靠山的時間。"},
+      {k:"C",t:"不還禮，到郡就查辦寧家",d:"前輩又如何，有罪就辦。",why:"你在長安連太后外孫都抓；寧成曾「詐刻傳出關」，本身有罪。",whyPage:"頁3145、3135",guess:"南陽的豪強會怕你，皇上也欣賞敢辦的官（他曾對你「以為能」）；但寧成做過中尉、內史，當面不給前輩面子，等於在朝中樹敵。",guessPage:"頁3145、3134–3135"},
+      {k:"D",t:"先上書請示朝廷",d:"他做過九卿級的官，讓皇帝決定。",why:"寧成做過中尉、內史，朝中有人脈。",whyPage:"頁3134–3135",guess:"把決定交給皇帝，但武帝看重的是「能」，你可能被認為不夠果斷。"}],
+    line:"義縱選了 C：當場不給面子，一到郡就把寧家整垮。",
+    src:"然縱氣盛，弗為禮。至郡，遂案寧氏，盡破碎其家。成坐有罪，及孔、暴之屬皆犇亡，南陽吏民重足一迹。",page:"頁3145–3146"},
+  c2:{owner:"義縱",tag:"義縱・告緡",kind:"calc",title:"你是右內史義縱。",
+    sit:["皇帝已經記恨你：他突然要去甘泉宮，路很多沒修好。","楊可正在主辦告緡，他的人在你的轄區辦事，你認為這是擾民。"],
+    sitNote:"「道多不治……嗛之」見頁3146；「縱以為此亂民」見頁3147。",q:"你怎麼做？",real:1,
+    opts:[
+      {k:"A",t:"配合朝廷",d:"皇帝要的，照辦。",why:"皇帝已經「嗛之」，再違逆風險更大。",whyPage:"頁3146",guess:"也許保住官位，但皇帝的記恨不會消失。"},
+      {k:"B",t:"把楊可的人抓起來",d:"這是擾民，我管的地方我說了算。",why:"「縱以為此亂民」；你一向不避權貴。",whyPage:"頁3147、3145",guess:"你守住了轄區，也守住自己不避權貴的作風；但告緡是朝廷推的政策，抓辦事的人等於擋詔令，而皇上已經記恨你。",guessPage:"頁3146–3147"},
+      {k:"C",t:"上書勸阻，但不動手",d:"走正式管道，不直接違抗詔令。",why:"可以表達反對，又不算公然抗命。",guess:"史書沒有這條路；仍可能觸怒已經記恨你的皇帝。"}],
+    line:"義縱選了 B，被判阻撓詔令，斬首示眾。",
+    src:"至冬，楊可方受告緡，縱以為此亂民，部吏捕其為可使者。天子聞，使杜式治，以為廢格沮事，弃縱市。",page:"頁3147"},
+  c3:{owner:"王溫舒",tag:"王溫舒・大宛",kind:"calc",title:"你是王溫舒，朝廷要徵調你的爪牙華成。",
+    sit:["皇上要打大宛，下詔徵調各地的「豪吏」從軍。","你最得力的爪牙華成在名單上。你一路靠爪牙辦事，交出去，你的左右手就沒了。"],
+    sitNote:"「會宛軍發，詔徵豪吏」見頁3150；「以為爪牙」見頁3147。華成在名單上、左右手等說法為劇情包裝。",q:"你怎麼回應？",real:1,
+    opts:[
+      {k:"A",t:"交人",d:"照詔令辦，左右手沒了再找。",why:"這是詔令，違抗風險大。",guess:"保住自己，但少了最得力的爪牙。"},
+      {k:"B",t:"把華成藏起來",d:"他是我辦事的左右手。",why:"你一路靠爪牙辦事。",whyPage:"頁3147",guess:"保住左右手，但等於違抗詔令；你得罪過的人也可能趁機告你。"},
+      {k:"C",t:"上書請求留下他",d:"走正式管道，說明他不可或缺。",why:"不算公然抗命。",guess:"皇上可能不准，還會注意到你在護短。"}],
+    line:"王溫舒選了 B：藏起華成，又被告發收受「員騎」的錢等貪贓事，罪當滅族而自殺，史稱「五族」。",
+    src:"會宛軍發，詔徵豪吏，溫舒匿其吏華成，及人有變告溫舒受員騎錢，他姦利事，罪至族，自殺。其時兩弟及兩婚家亦各自坐他罪而族。光祿徐自為曰：「悲夫，夫古有三族，而王溫舒罪至同時而五族乎！」",page:"頁3150–3151"},
+  jx:{owner:"減宣",tag:"減宣・上林苑",kind:"plain",title:"你，會如何抉擇？",
+    pre:"中途被罷官後，又復出擔任「右扶風」，有一個你很怨恨的人「成信」，因為害怕而逃進上林苑中躲起來，但連小細節都不放過的你，會如何抉擇?",real:0,
+    opts:[{k:"A",t:"不管了！直接派人追殺成信，決不讓仇家活著離開！",d:""},{k:"B",t:"上林苑乃皇帝的私人禁地，應先稟報皇上後再行動。",d:""}],
+    src:"為右扶風，坐怨成信，信亡藏上林中，宣使郿令格殺信，吏卒格信時，射中上林苑門，宣下吏詆罪，以為大逆，當族，自殺。"}
+};
+const ORDER=["zd1","zd2","zt","c1","c2","c3","jx"];
+const PEOPLE={
+  "郅都":{qs:["zd1","zd2"],src:"都為人勇，有氣力，公廉，不發私書，問遺無所受，請寄無所聽。",plain:"為人勇敢、公正廉潔：私人信件不拆，送禮不收，說情不聽。"},
+  "張湯":{qs:["zt"],src:"所治即上意所欲罪，予監史深禍者；即上意所欲釋，與監史輕平者。",plain:"皇上想治罪的，交給嚴苛的屬官；皇上想放過的，交給寬平的屬官。"},
+  "義縱":{qs:["c1","c2"],src:"治敢行，少蘊藉，縣無逋事，舉為第一。遷為長陵及長安令，直法行治，不避貴戚。",plain:"做事敢衝、不講情面；依法辦事，不避皇親國戚。"},
+  "王溫舒":{qs:["c3"],src:"溫舒為人讇，善事有埶者；即無埶者，視之如奴。",plain:"為人諂媚，善於侍奉有權勢的人；對沒權勢的人，當奴僕看待。"},
+  "減宣":{qs:["jx"],src:"使治主父偃及治淮南反獄，所以微文深詆，殺者甚衆，稱為敢決疑。",plain:"審大案時用細微條文苛刻入罪，殺人很多，被稱為敢於判決疑案。"}
+};
+
+/* ---------- Firebase (optional) ---------- */
+let FB=null;
+async function initFB(){
+  if(!FIREBASE_CONFIG)return null;
+  try{
+    const a=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const d=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    const db=d.getDatabase(a.initializeApp(FIREBASE_CONFIG));
+    FB={db,...d,r:p=>d.ref(db,"kuli/"+p)};
+  }catch(e){console.error(e);FB=null}
+  return FB;
 }
-render();
+const UID=(()=>{try{let u=localStorage.getItem("kuli_uid");if(!u){u=Math.random().toString(36).slice(2,12);localStorage.setItem("kuli_uid",u)}return u}catch(e){return Math.random().toString(36).slice(2,12)}})();
+const clean=w=>String(w||"").replace(/[\s.#$\[\]\/\\]/g,"").replace(/[^\p{L}\p{N}]/gu,"").slice(0,MAX_LEN);
+const params=new URLSearchParams(location.search);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const app=document.getElementById("app");
+
+/* ================= PHONE ================= */
+const STEPS=["start","zd1","w_zd1","zd2","w_zd2","zt","w_zt","c1","r1","c2","r2","yz","c3","r3","jx","w_jx","cloud","final"];
+const DOTS=["zd1","zt","c1","c3","jx","cloud","final"];
+const S={step:"start",pick:null,ans:{},words:[],sent:false};
+try{const s=JSON.parse(sessionStorage.getItem("kuli_all_v1")||"null");if(s)Object.assign(S,s)}catch(e){}
+const save=()=>{try{sessionStorage.setItem("kuli_all_v1",JSON.stringify(S))}catch(e){}};
+function go(step){S.step=step;S.pick=null;save();renderPhone();window.scrollTo(0,0)}
+const nextOf=s=>STEPS[STEPS.indexOf(s)+1];
+function topBar(){const t=el("div","top");t.append(el("span",null,"重生系統・酷吏列傳"));const d=el("div","dots");
+  DOTS.forEach(k=>d.append(el("i",STEPS.indexOf(S.step)>=STEPS.indexOf(k)?"on":"")));t.append(d);return t}
+function srcBox(text,page){const d=el("details");d.append(el("summary",null,"看原文"),el("p","src",text),el("p","page","《史記・酷吏列傳》"+(page?page:"")));return d}
+function sendVote(q,i){if(FB)FB.set(FB.r("votes/"+q+"/"+UID),i).catch(()=>{})}
+
+function askScreen(sc,id){
+  const c=Q[id];sc.append(el("div","eyebrow",c.tag),el("h2",null,c.title));
+  if(c.kind==="calc"){const s=el("div","sys");c.sit.forEach(x=>s.append(el("p",null,x)));s.append(el("p","muted",c.sitNote));sc.append(s)}
+  if(c.pre){const s=el("div","sys");s.append(el("p",null,c.pre));sc.append(s)}
+  if(c.q)sc.append(el("p",null,c.q));
+  const box=el("div","opts");
+  c.opts.forEach((o,i)=>{const b=el("button","opt");b.setAttribute("aria-pressed",S.pick===i?"true":"false");
+    b.append(el("span","k",o.k));const w=el("span");if(o.lb)w.append(el("span","lb",o.lb));w.append(el("span","t",o.t));if(o.d)w.append(el("span","d",o.d));b.append(w);
+    b.onclick=()=>{S.pick=i;save();renderPhone()};box.append(b)});
+  sc.append(box);
+  if(c.diff)sc.append(el("p","muted",c.diff));
+  const ok=el("button","btn","確定，就這麼做");ok.disabled=S.pick===null;
+  ok.onclick=()=>{S.ans[id]=S.pick;sendVote(id,S.pick);go(nextOf(S.step))};sc.append(ok);
+}
+function renderPhone(){
+  app.replaceChildren();const sc=el("div","screen");app.append(topBar(),sc);const st=S.step;
+  if(st==="start"){
+    sc.append(el("div","eyebrow","叮！重生系統已啟動"),el("h1",null,"這一世，你是酷吏"));
+    sc.append(el("p",null,"等一下你會依序重生成郅都、張湯、義縱、王溫舒、減宣，在他們人生的關鍵時刻替他們做決定。"));
+    const s=el("div","sys");s.append(el("p",null,"玩法"));const ul=el("ul");
+    ["每題選完就送出，答案在台上揭曉","台上開下一題時，再按「下一題」","最後會告訴你：你最像哪一位酷吏"].forEach(x=>ul.append(el("li",null,x)));s.append(ul);sc.append(s);
+    const b=el("button","btn","等台上開題，再按這裡");b.onclick=()=>go("zd1");sc.append(b);
+  }
+  if(Q[st])askScreen(sc,st);
+  if(st.startsWith("w_")){
+    const id=st.slice(2),c=Q[id],o=c.opts[S.ans[id]];
+    sc.append(el("div","eyebrow",c.tag),el("h2",null,"已送出"));
+    const s=el("div","sys");s.append(el("p",null,"你選了 "+o.k+"・"+(o.lb?o.lb+"："+o.t:o.t)));sc.append(s);
+    sc.append(el("p","muted","答案請看台上。"));
+    const b=el("button","btn","台上開下一題時，按這裡");b.onclick=()=>go(nextOf(st));sc.append(b);
+  }
+  if(st==="r1"||st==="r2"||st==="r3"){
+    const id="c"+st[1],c=Q[id],o=c.opts[S.ans[id]];
+    sc.append(el("div","eyebrow",c.tag+"　你選了 "+o.k+"・"+o.t),el("h2",null,"你的盤算"));
+    const v=el("div","verdict"),ul=el("ul","chain");
+    const li1=el("li");li1.append(el("span",null,"理由"),el("div",null,o.why+(o.whyPage?"（"+o.whyPage+"）":"")));ul.append(li1);
+    const li2=el("li","g");li2.append(el("span",null,"後果"),el("div",null,o.guess+(o.guessPage?"（"+o.guessPage+"）":"")));ul.append(li2);
+    v.append(ul,el("span","badge","依史推演"));sc.append(v,el("p","muted","答案在台上揭曉，請抬頭。"));
+    const label={r1:"台上開下一題時，按這裡",r2:"台上揭曉後，按這裡看義縱的結局",r3:"台上開下一題時，按這裡"}[st];
+    const b=el("button","btn",label);b.onclick=()=>go(nextOf(st));sc.append(b);
+  }
+  if(st==="yz"){
+    const dead=S.ans.c2===Q.c2.real;
+    sc.append(el("div","eyebrow","義縱篇的結局"),el("h1",null,dead?"出局・棄市":"暫時存活"));
+    ["c1","c2"].forEach(k=>{const c=Q[k],o=c.opts[S.ans[k]],r=c.opts[c.real];const row=el("div","row");
+      row.append(el("b",null,c.tag.split("・")[1]),el("span",null,"你："+o.k+"・"+o.t+"　義縱："+r.k+"・"+r.t));sc.append(row)});
+    ["c1","c2"].forEach(k=>{const s=el("div","sys");s.append(el("p",null,Q[k].line),srcBox(Q[k].src,Q[k].page));sc.append(s)});
+    sc.append(el("p","muted",dead?"你和義縱走了同一條路。":"史書沒有你這條路的結局，以上是依史推演。"));
+    const b=el("button","btn","台上開下一題時，按這裡");b.onclick=()=>go("c3");sc.append(b);
+  }
+  if(st==="cloud")cloudInput(sc);
+  if(st==="final")finalScreen(sc);
+  sc.append(el("p","note","《史記・酷吏列傳》小組報告互動頁。原文依中華書局點校本《史記》卷一二二。"));
+}
+function cloudInput(sc){
+  sc.append(el("div","eyebrow","參與互動彩蛋"),el("h2",null,"關於酷吏你會想到甚麼？"));
+  if(S.sent){
+    const s=el("div","sys");s.append(el("p",null,"已送出："+S.words.join("、")));sc.append(s);
+    sc.append(el("p","muted","請抬頭看大螢幕。"));
+    const b=el("button","btn","看看你最像哪一位酷吏");b.onclick=()=>go("final");sc.append(b);return;
+  }
+  sc.append(el("p","muted","每人只能送一個詞或字：點選建議字詞，或自己輸入。越多人選的字會越大。"));
+  const chips=el("div","chips");
+  const all=[...new Set([...SUGGEST,...S.words])];
+  all.forEach(w=>{const c=el("button","chip",w);const on=S.words.includes(w);c.setAttribute("aria-pressed",on?"true":"false");
+    c.onclick=()=>{if(on)S.words=S.words.filter(x=>x!==w);else S.words=[w];save();renderPhone()};chips.append(c)});
+  sc.append(chips);
+  const row=el("div","addrow");const inp=el("input");inp.placeholder="自己輸入（"+MAX_LEN+" 字內）";inp.maxLength=MAX_LEN;inp.setAttribute("aria-label","自己輸入字詞");
+  const add=el("button","btn","加入");add.onclick=()=>{const w=clean(inp.value);if(!w)return;S.words=[w];save();renderPhone()};
+  inp.onkeydown=e=>{if(e.key==="Enter")add.click()};
+  row.append(inp,add);sc.append(row);
+  sc.append(el("p","muted",S.words.length?"已選："+S.words[0]:"尚未選擇"));
+  const send=el("button","btn",FB?"送出":"目前未連線，無法送出");send.disabled=!S.words.length||!FB;
+  send.onclick=async()=>{send.disabled=true;
+    try{await FB.set(FB.r("words/"+UID),{w:S.words[0],u:UID,t:Date.now()});S.sent=true;save();renderPhone()}
+    catch(e){send.disabled=false;send.textContent="送出失敗，再按一次"}};
+  sc.append(send);
+  const skip=el("button","btn ghost","跳過，直接看結果");skip.onclick=()=>go("final");sc.append(skip);
+}
+function finalScreen(sc){
+  const res=Object.entries(PEOPLE).map(([name,p])=>{const done=p.qs.filter(q=>S.ans[q]!=null);const hit=done.filter(q=>S.ans[q]===Q[q].real);
+    return {name,p,done,hit,ratio:done.length?hit.length/done.length:0}});
+  const best=Math.max(...res.map(r=>r.ratio));
+  let top=res.filter(r=>r.ratio===best&&r.hit.length>0);
+  if(top.length>1){const m=Math.max(...top.map(r=>r.hit.length));top=top.filter(r=>r.hit.length===m)}
+  sc.append(el("div","eyebrow","重生結算"));
+  if(!top.length){
+    sc.append(el("h2",null,"你的選擇，和五位酷吏都不一樣"),el("p",null,"每一題，史書裡的酷吏都選了另一條路。"));
+  }else{
+    sc.append(el("p",null,"依你的選擇和史書記載比對，你最像："),el("div","who",top.map(r=>r.name).join("、")));
+    top.forEach(r=>{
+      const s=el("div","sys");
+      s.append(el("p",null,"原因：你在 "+r.done.length+" 題中，有 "+r.hit.length+" 題和"+r.name+"做了一樣的決定。"));
+      r.hit.forEach(q=>{const c=Q[q],o=c.opts[c.real];s.append(el("p","muted","・"+c.tag+"：你和他都選了「"+(o.lb?o.lb+"："+o.t:o.t)+"」"));s.append(srcBox(c.src,c.page))});
+      const d=el("details");d.append(el("summary",null,"史書怎麼形容"+r.name),el("p","src",r.p.src),el("p","muted","白話："+r.p.plain),el("p","page","《史記・酷吏列傳》"));s.append(d);
+      sc.append(s);
+    });
+  }
+  sc.append(el("h2",null,"全部對照"));
+  ORDER.forEach(q=>{const c=Q[q];if(S.ans[q]==null)return;const o=c.opts[S.ans[q]],r=c.opts[c.real];const row=el("div","row");
+    const same=S.ans[q]===c.real;row.append(el("b",null,c.tag));const sp=el("span",same?"same":null,"你 "+o.k+"／"+c.owner+" "+r.k+(same?"　相同":""));row.append(sp);sc.append(row)});
+  sc.append(el("p","note","比對方式：看你的選擇和每位酷吏在史書中的實際選擇相同的比例；同分時取相同題數多的。這是依史書記載的比對，不是心理測驗。"));
+  const again=el("button","btn ghost","重新開始");again.onclick=()=>{S.ans={};S.words=[];S.sent=false;go("start")};sc.append(again);
+}
+
+/* ================= BIG SCREEN ================= */
+function screenMode(kind){
+  document.body.className="screenmode";const bg=params.get("bg");document.body.style.background=bg==="none"?"transparent":(bg?"#"+bg.replace(/[^0-9a-f]/gi,""):"#efe9dc");
+  app.className="";app.replaceChildren();const stage=el("div","stage");app.append(stage);
+  if(!FB){stage.append(el("div","ttl","尚未設定 Firebase，無法顯示即時結果"));return}
+  if(kind==="cloud"){
+    stage.append(el("div","ttl","關於酷吏你會想到甚麼？"));const box=el("div","cloud");stage.append(box);const hint=el("div","hint","");stage.append(hint);
+    let words={},banned={};
+    const draw=()=>{const cnt={};const users={};
+      Object.values(words).forEach(v=>{const w=clean(v&&v.w);if(!w||banned[w])return;(users[w]=users[w]||new Set()).add(v.u||Math.random())});
+      Object.entries(users).forEach(([w,s])=>cnt[w]=s.size);
+      const items=Object.entries(cnt).map(([w,n])=>({w,n})).sort((a,b)=>b.n-a.n||a.w.localeCompare(b.w)).slice(0,80);
+      hint.textContent=items.length?"":"等待大家送出……";
+      layoutCloud(box,items)};
+    FB.onValue(FB.r("words"),s=>{words=s.val()||{};draw()});
+    FB.onValue(FB.r("banned"),s=>{banned=s.val()||{};draw()});
+    addEventListener("resize",draw);
+  }
+  if(kind==="vote"){
+    const id=params.get("q");const c=Q[id];if(!c){stage.append(el("div","ttl","找不到這一題"));return}
+    stage.append(el("div","ttl",c.q||c.title));const v=el("div","vote");stage.append(v);const hint=el("div","hint","");stage.append(hint);
+    FB.onValue(FB.r("votes/"+id),s=>{const val=s.val()||{};const n=c.opts.map(()=>0);Object.values(val).forEach(i=>{if(n[i]!=null)n[i]++});
+      const tot=n.reduce((a,b)=>a+b,0);v.replaceChildren();
+      c.opts.forEach((o,i)=>{const row=el("div");const t=el("div","o",o.k+"．"+(o.lb||o.t));t.append(el("small",null,n[i]+" 人"));
+        const b=el("div","b"),bi=el("i");bi.style.width=(tot?n[i]/tot*100:0)+"%";b.append(bi);row.append(t,b);v.append(row)});
+      hint.textContent="共 "+tot+" 人作答"});
+  }
+}
+const PAL=["#1f1b16","#7a1919","#5b4a3a","#8a6d4b","#3c3c3c","#9b3a2e"];
+let measureCtx=null;
+function layoutCloud(box,items){
+  const W=box.clientWidth,H=box.clientHeight;if(!items.length){box.replaceChildren();return}
+  measureCtx=measureCtx||document.createElement("canvas").getContext("2d");
+  const max=items[0].n,min=items[items.length-1].n;
+  let scale=1,placed;
+  for(let attempt=0;attempt<7;attempt++){
+    placed=[];let ok=true;
+    for(const it of items){
+      const f=Math.max(14,(H*0.05+(H*0.17-H*0.05)*(max===min?1:Math.sqrt((it.n-min)/(max-min))))*scale);
+      measureCtx.font="900 "+f+"px 'Noto Serif TC',serif";
+      const bw=measureCtx.measureText(it.w).width+f*0.3,h=f*1.15;let spot=null;
+      for(let t=0;t<3000;t++){const a=t*0.12,r=a*Math.min(W,H)*0.012;
+        const x=W/2+r*Math.cos(a)*1.7-bw/2,y=H/2+r*Math.sin(a)-h/2;
+        if(x<0||y<0||x+bw>W||y+h>H){if(r>Math.max(W,H))break;continue}
+        if(placed.every(p=>x+bw<=p.x||p.x+p.bw<=x||y+h<=p.y||p.y+p.h<=y)){spot={x,y};break}}
+      if(!spot){ok=false;break}
+      placed.push({...it,f,x:spot.x,y:spot.y,bw,h});
+    }
+    if(ok)break;scale*=0.85;
+  }
+  const old=new Map([...box.children].map(n=>[n.dataset.w,n]));const keep=new Set();
+  placed.forEach((p,i)=>{let n=old.get(p.w);if(!n){n=el("span",null,p.w);n.dataset.w=p.w;n.style.left=(W/2)+"px";n.style.top=(H/2)+"px";n.style.fontSize="1px";box.append(n)}
+    keep.add(p.w);let hsh=0;for(const ch of p.w)hsh=(hsh*31+ch.codePointAt(0))>>>0;
+    n.style.color=i===0?"#7a1919":PAL[hsh%PAL.length];
+    setTimeout(()=>{n.style.left=(p.x+p.f*0.15)+"px";n.style.top=(p.y+p.f*0.07)+"px";n.style.fontSize=p.f+"px"},30)});
+  old.forEach((n,w)=>{if(!keep.has(w))n.remove()});
+}
+
+/* ================= ADMIN ================= */
+function adminMode(){
+  app.className="wrap admin";
+  let okPin=false;try{okPin=sessionStorage.getItem("kuli_admin")===ADMIN_PIN}catch(e){}
+  if(!okPin){app.replaceChildren();app.append(el("h2",null,"管理頁"));const row=el("div","addrow");const i=el("input");i.type="password";i.placeholder="密碼";i.setAttribute("aria-label","密碼");
+    const b=el("button","btn","進入");b.onclick=()=>{if(i.value===ADMIN_PIN){try{sessionStorage.setItem("kuli_admin",ADMIN_PIN)}catch(e){}adminMode()}else i.value=""};
+    i.onkeydown=e=>{if(e.key==="Enter")b.click()};row.append(i,b);app.append(row);return}
+  if(!FB){app.replaceChildren(el("h2",null,"尚未設定 Firebase"));return}
+  let words={},banned={},votes={};
+  const base=location.origin+location.pathname;
+  const draw=()=>{
+    app.replaceChildren();app.append(el("div","eyebrow","管理頁"),el("h2",null,"文字雲審核與投票統計"));
+    const links=el("div","sys");links.append(el("p",null,"大螢幕網址（投影或嵌入用）"));
+    [["文字雲",base+"?screen=cloud"],...ORDER.map(q=>[Q[q].tag+" 投票",base+"?screen=vote&q="+q])].forEach(([t,u])=>{const p=el("p","muted");const a=el("a",null,t+"："+u);a.href=u;a.target="_blank";p.append(a);links.append(p)});
+    app.append(links);
+    const g=el("div","grid2");
+    const cnt={};Object.values(words).forEach(v=>{const w=clean(v&&v.w);if(!w)return;(cnt[w]=cnt[w]||new Set()).add(v.u)});
+    const wbox=el("div");wbox.append(el("h2",null,"字詞（點「ban」就從大螢幕消失）"));
+    const tb=el("table");const hd=el("tr");["字詞","人數",""].forEach(x=>hd.append(el("th",null,x)));tb.append(hd);
+    Object.entries(cnt).sort((a,b)=>b[1].size-a[1].size).forEach(([w,s])=>{const tr=el("tr",banned[w]?"banned":null);tr.append(el("td",null,w),el("td",null,String(s.size)));
+      const td=el("td");const b=el("button",null,banned[w]?"unban":"ban");b.onclick=()=>FB.set(FB.r("banned/"+w),banned[w]?null:true);td.append(b);tr.append(td);tb.append(tr)});
+    wbox.append(tb);
+    const ban=el("div","addrow");ban.style.marginTop="10px";const bi=el("input");bi.placeholder="預先ban某個詞";bi.setAttribute("aria-label","預先ban某個詞");
+    const bb=el("button","btn","ban");bb.onclick=()=>{const w=clean(bi.value);if(w)FB.set(FB.r("banned/"+w),true)};ban.append(bi,bb);wbox.append(ban);
+    const vbox=el("div");vbox.append(el("h2",null,"投票統計"));
+    ORDER.forEach(q=>{const c=Q[q],val=votes[q]||{};const n=c.opts.map(()=>0);Object.values(val).forEach(i=>{if(n[i]!=null)n[i]++});const tot=n.reduce((a,b)=>a+b,0);
+      const s=el("div","sys");s.append(el("p",null,c.tag+"（"+tot+" 人）"));
+      c.opts.forEach((o,i)=>{s.append(el("div","muted",o.k+"．"+(o.lb||o.t)+"：" +n[i]));const b=el("div","bar"),bi2=el("i");bi2.style.width=(tot?n[i]/tot*100:0)+"%";b.append(bi2);s.append(b)});vbox.append(s)});
+    g.append(wbox,vbox);app.append(g);
+    const reset=el("div","sys");reset.append(el("p",null,"彩排後清空資料"));
+    const r1=el("button","btn ghost","清空所有字詞");r1.onclick=()=>{if(confirm("確定清空所有字詞？無法復原。"))FB.set(FB.r("words"),null)};
+    const r2=el("button","btn ghost","清空所有投票");r2.onclick=()=>{if(confirm("確定清空所有投票？無法復原。"))FB.set(FB.r("votes"),null)};
+    reset.append(r1,r2);app.append(reset);
+  };
+  FB.onValue(FB.r("words"),s=>{words=s.val()||{};draw()});
+  FB.onValue(FB.r("banned"),s=>{banned=s.val()||{};draw()});
+  FB.onValue(FB.r("votes"),s=>{votes=s.val()||{};draw()});
+}
+
+/* ================= boot ================= */
+const scr=params.get("screen"),adm=params.has("admin");
+if(!scr&&!adm)renderPhone();
+initFB().then(()=>{if(scr)screenMode(scr);else if(adm)adminMode();else renderPhone()});
 </script>
 </body></html>
