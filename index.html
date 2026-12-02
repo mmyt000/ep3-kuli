@@ -223,7 +223,7 @@ function renderPhone(){
   app.replaceChildren();const sc=el("div","screen");app.append(topBar(),sc);const a=current();
   if(a&&Q[a]){if(S.ans[a]==null)askScreen(sc,a);else answeredScreen(sc,a)}
   else if(a==="cloud"){cloudInput(sc);manualNext(sc,"看結果")}
-  else if(a==="final")finalScreen(sc);
+  else if(a==="final"||(!a&&S.sawFinal)){if(!S.sawFinal){S.sawFinal=true;save()}finalScreen(sc)}
   else lockScreen(sc);
   sc.append(el("p","note","《史記・酷吏列傳》小組報告互動頁。原文依中華書局點校本《史記》卷一二二。人物圖為想像圖，史書未記載外貌。"));
 }
